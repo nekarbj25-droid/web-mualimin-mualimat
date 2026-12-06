@@ -907,13 +907,14 @@ service cloud.firestore {
 
         // 1. Konfigurasi Firebase (Otomatis membaca environment atau gunakan config mandiri saat deploy Vercel)
         const DEFAULT_FIREBASE_CONFIG = {
-            apiKey: "GANTI_DENGAN_API_KEY_FIREBASE_ANDA",
-            authDomain: "project-anda.firebaseapp.com",
-            projectId: "project-anda",
-            storageBucket: "project-anda.appspot.com",
-            messagingSenderId: "1234567890",
-            appId: "1:1234567890:web:abcdef123456"
-        };
+          apiKey: "AIzaSyAPDSc3pUE2qEU3oh4RfPMzcUDGwH2uWDo",
+          authDomain: "mualimin-mualimat-portal-441c4.firebaseapp.com",
+          projectId: "mualimin-mualimat-portal-441c4",
+          storageBucket: "mualimin-mualimat-portal-441c4.firebasestorage.app",
+          messagingSenderId: "811373133556",
+          appId: "1:811373133556:web:1f8ce6ed4166e8740ae8a1"
+      };
+
 
         const firebaseConfig = typeof __firebase_config !== 'undefined' 
             ? JSON.parse(__firebase_config) 
