@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Akademik Mualimin & Mualimat — 3D Luxury Edition</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel (Mewah/Klasik) & Plus Jakarta Sans (Modern/Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfigurasi Tailwind Custom Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        creme: {
+                            950: '#12100D',
+                            900: '#1C1915', // Warna dasar Creme Gelap
+                            800: '#26211B', // Permukaan kartu 3D
+                            700: '#332C24', // Border & elevasi
+                            200: '#EAE0D5', // Teks utama lembut
+                            400: '#A89F91', // Teks sekunder
+                        },
+                        gold: {
+                            300: '#F3E5AB', // Champagne Gold
+                            400: '#E5C158', // Bright Gold
+                            500: '#D4AF37', // Metallic Gold Utama
+                            600: '#AA8220', // Deep Bronze Gold
+                            700: '#7A5B12', // Shadow Gold
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Efek 3D, Glassmorphism & Metallic Gold -->
+    <style>
+        body {
+            background-color: #1C1915;
+            color: #EAE0D5;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+                linear-gradient(180deg, #1C1915 0%, #14120F 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Teks Gradien Emas Metalik */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 45%, #AA8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Kartu 3D Mewah dengan Efek Kedalaman & Cahaya */
+        .card-3d {
+            background: linear-gradient(145deg, rgba(42, 36, 29, 0.9), rgba(24, 21, 17, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 
+                0 15px 35px -5px rgba(0, 0, 0, 0.65),
+                0 5px 15px rgba(0, 0, 0, 0.4),
+                inset 0 1px 1px rgba(243, 229, 171, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 1.25rem;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 
+                0 22px 40px -8px rgba(0, 0, 0, 0.75),
+                0 0 20px rgba(212, 175, 55, 0.15),
+                inset 0 1px 2px rgba(243, 229, 171, 0.35);
+        }
+
+        /* Tombol Emas 3D Tactile (Terasa ditekan secara fisik) */
+        .btn-gold-3d {
+            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #AA8220 100%);
+            color: #16130F;
+            font-weight: 700;
+            border: 1px solid #F3E5AB;
+            box-shadow: 
+                0 5px 0 #7A5B12,
+                0 10px 20px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            transition: all 0.15s ease;
+            position: relative;
+            top: 0;
+        }
+
+        .btn-gold-3d:hover {
+            filter: brightness(1.08);
+            box-shadow: 
+                0 6px 0 #7A5B12,
+                0 12px 24px rgba(212, 175, 55, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            top: -1px;
+        }
+
+        .btn-gold-3d:active {
+            top: 4px;
+            box-shadow: 
+                0 1px 0 #7A5B12,
+                0 3px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Tombol Outline Emas 3D */
+        .btn-outline-gold {
+            background: rgba(38, 33, 27, 0.8);
+            color: #E5C158;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 4px 0 rgba(18, 15, 11, 0.9), inset 0 1px 0 rgba(243, 229, 171, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #E5C158;
+            color: #F3E5AB;
+        }
+
+        /* Item Menu Sidebar 3D */
+        .nav-item-3d {
+            border-radius: 0.85rem;
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item-3d:hover {
+            background: rgba(212, 175, 55, 0.08);
+            border-color: rgba(212, 175, 55, 0.25);
+            transform: translateX(4px);
+        }
+
+        .nav-item-3d.active {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.22) 0%, rgba(38, 33, 27, 0.9) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35), inset 3px 0 0 #D4AF37;
+            color: #F3E5AB;
+        }
+
+        /* Input Form Creme Gelap & Emas */
+        .input-gold {
+            background-color: #15120E;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #EAE0D5;
+            border-radius: 0.75rem;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+            transition: all 0.25s ease;
+        }
+
+        .input-gold:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #14120F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #473D31;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Animasi Ornamen Geometris Islam Berputar Pelan */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 45s linear infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-creme-950">
+
+    <!-- Notifikasi Toast 3D (Pengganti alert()) -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- =====================================================================
+         HALAMAN 1: PORTAL LOGIN & REGISTRASI (3D LUXURY AUTH)
+         ===================================================================== -->
+    <section id="auth-view" class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+        <!-- Dekorasi 3D Latar Belakang -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full border border-gold-500/15 animate-spin-slow pointer-events-none flex items-center justify-center">
+            <div class="w-72 h-72 rounded-full border border-gold-500/20 rotate-45"></div>
+        </div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full border border-gold-500/15 animate-spin-slow pointer-events-none"></div>
+
+        <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 card-3d overflow-hidden z-10">
+            <!-- Sisi Kiri: Branding Madrasah / Pesantren 3D -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-creme-950 via-creme-900 to-creme-800 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gold-500/25 relative">
+                <div>
+                    <!-- Emblem 3D -->
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 p-0.5 shadow-lg shadow-gold-500/20 mb-6 flex items-center justify-center">
+                        <div class="w-full h-full bg-creme-900 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-mosque text-2xl text-gold-400"></i>
+                        </div>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30 mb-3">
+                        Sistem Terpadu 3D
+                    </span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-gold-gradient leading-tight">
+                        MUALIMIN & MUALIMAT
+                    </h1>
+                    <p class="text-creme-400 text-sm mt-3 leading-relaxed">
+                        Portal Manajemen Pendidikan Kader Ulama, Tahfidz Al-Qur'an, dan Dirosah Islamiyah berbasis Cloud Real-Time.
+                    </p>
+                </div>
+
+                <!-- Status Koneksi Firebase -->
+                <div class="mt-8 pt-6 border-t border-gold-500/20">
+                    <div class="flex items-center justify-between text-xs mb-3">
+                        <span class="text-creme-400">Status Backend:</span>
+                        <span id="firebase-status-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium">
+                            <i class="fa-solid fa-circle text-[8px] mr-1 animate-pulse"></i> Siap Terhubung
+                        </span>
+                    </div>
+                    <button type="button" onclick="openModal('modal-deploy-guide')" class="w-full btn-outline-gold py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-code-branch text-gold-400"></i>
+                        Panduan Firebase, Rules & Vercel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sisi Kanan: Form Login & Daftar -->
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+                <!-- Tab Switcher Login / Daftar -->
+                <div class="flex p-1 bg-creme-950 rounded-xl border border-gold-500/25 mb-6">
+                    <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-sm font-bold rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 text-creme-950 shadow transition">
+                        Masuk Akun
+                    </button>
+                    <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-creme-400 hover:text-gold-300 transition">
+                        Daftar Baru
+                    </button>
+                </div>
+
+                <!-- Form Login -->
+                <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-1.5">Alamat Email</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-gold-500/70"></i>
+                            <input type="email" id="login-email" required placeholder="ustadz@mualimin.sch.id" class="input-gold w-full pl-10 pr-4 py-2.5 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-1.5">Kata Sandi</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-gold-500/70"></i>
+                            <input type="password" id="login-password" required placeholder="••••••••" class="input-gold w-full pl-10 pr-4 py-2.5 text-sm">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-submit-login" class="w-full btn-gold-3d py-3 rounded-xl text-sm uppercase tracking-wider mt-2 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Portal Akademik
+                    </button>
+
+                    <!-- Opsi Demo Cepat / Tamu -->
+                    <div class="relative my-5">
+                        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gold-500/20"></div></div>
+                        <div class="relative flex justify-center text-xs"><span class="px-3 bg-creme-800 text-creme-400">Atau akses langsung</span></div>
+                    </div>
+
+                    <button type="button" onclick="handleAnonymousLogin()" class="w-full btn-outline-gold py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-shield text-gold-400"></i> Masuk Mode Pratinjau (Akses Tamu Terautentikasi)
+                    </button>
+                </form>
+
+                <!-- Form Registrasi -->
+                <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-1.5">Nama Lengkap & Gelar</label>
+                            <input type="text" id="reg-name" required placeholder="Ust. Ahmad Fauzi, Lc." class="input-gold w-full px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-1.5">Peran / Jabatan</label>
+                            <select id="reg-role" class="input-gold w-full px-3.5 py-2.5 text-sm">
+                                <option value="Mualim (Guru Putra)">Mualim (Guru Putra)</option>
+                                <option value="Mualimat (Guru Putri)">Mualimat (Guru Putri)</option>
+                                <option value="Admin Akademik">Admin Akademik</option>
+                                <option value="Santri / Wali">Santri / Wali</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-1.5">Email Resmi</label>
+                        <input type="email" id="reg-email" required placeholder="nama@mualimin.sch.id" class="input-gold w-full px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-1.5">Buat Kata Sandi (Min. 6 Karakter)</label>
+                        <input type="password" id="reg-password" required minlength="6" placeholder="••••••••" class="input-gold w-full px-3.5 py-2.5 text-sm">
+                    </div>
+                    <button type="submit" id="btn-submit-register" class="w-full btn-gold-3d py-3 rounded-xl text-sm uppercase tracking-wider mt-2 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Daftarkan Akun Baru
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         HALAMAN 2: DASHBOARD UTAMA APLIKASI (SETELAH LOGIN)
+         ===================================================================== -->
+    <div id="app-view" class="hidden min-h-screen flex flex-col lg:flex-row">
+        
+        <!-- Header Mobile -->
+        <header class="lg:hidden flex items-center justify-between p-4 bg-creme-950 border-b border-gold-500/30 sticky top-0 z-30">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-creme-950 font-bold shadow">
+                    <i class="fa-solid fa-mosque"></i>
+                </div>
+                <span class="font-serif font-bold text-gold-gradient text-base">MUALIMIN & MUALIMAT</span>
+            </div>
+            <button onclick="toggleMobileSidebar()" class="p-2.5 rounded-xl bg-creme-800 border border-gold-500/40 text-gold-400">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </header>
+
+        <!-- Sidebar Navigasi 3D -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-gradient-to-b from-creme-950 to-creme-900 border-r border-gold-500/25 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 flex flex-col justify-between p-5">
+            <div>
+                <!-- Logo Header Sidebar -->
+                <div class="flex items-center justify-between pb-6 mb-6 border-b border-gold-500/20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 p-0.5 shadow-lg shadow-gold-500/20">
+                            <div class="w-full h-full bg-creme-950 rounded-[10px] flex items-center justify-center">
+                                <i class="fa-solid fa-kaaba text-gold-400 text-lg"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h2 class="font-serif font-bold text-sm text-gold-gradient tracking-wide">MUALIMIN</h2>
+                            <p class="text-[11px] text-gold-400/80 font-medium">& MUALIMAT 3D</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden text-creme-400 hover:text-gold-400">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Kartu Profil Pengguna 3D -->
+                <div class="p-3.5 rounded-2xl bg-creme-800/80 border border-gold-500/30 shadow-inner mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gold-600 to-gold-300 text-creme-950 font-bold flex items-center justify-center text-sm shadow">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p id="user-display-name" class="text-sm font-bold text-creme-200 truncate">Memuat Pengguna...</p>
+                            <p id="user-display-role" class="text-xs text-gold-400 truncate">Asatidz / Admin</p>
+                        </div>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-gold-500/15 flex items-center justify-between text-[10px] text-creme-400">
+                        <span>UID:</span>
+                        <span id="user-display-uid" class="font-mono text-gold-300/80 truncate max-w-[150px]">-</span>
+                    </div>
+                </div>
+
+                <!-- Menu Navigasi Utama -->
+                <nav class="space-y-1.5">
+                    <button onclick="switchPage('dashboard')" id="nav-dashboard" class="nav-item-3d active w-full flex items-center gap-3.5 px-4 py-3 text-sm font-semibold text-creme-200">
+                        <i class="fa-solid fa-chart-pie w-5 text-gold-400"></i>
+                        <span>Dashboard Utama</span>
+                    </button>
+                    <button onclick="switchPage('santri')" id="nav-santri" class="nav-item-3d w-full flex items-center gap-3.5 px-4 py-3 text-sm font-semibold text-creme-200">
+                        <i class="fa-solid fa-users w-5 text-gold-400"></i>
+                        <span>Data Santri</span>
+                    </button>
+                    <button onclick="switchPage('asatidz')" id="nav-asatidz" class="nav-item-3d w-full flex items-center gap-3.5 px-4 py-3 text-sm font-semibold text-creme-200">
+                        <i class="fa-solid fa-chalkboard-user w-5 text-gold-400"></i>
+                        <span>Mualimin & Mualimat</span>
+                    </button>
+                    <button onclick="switchPage('jadwal')" id="nav-jadwal" class="nav-item-3d w-full flex items-center gap-3.5 px-4 py-3 text-sm font-semibold text-creme-200">
+                        <i class="fa-solid fa-book-quran w-5 text-gold-400"></i>
+                        <span>Jadwal & Kitab</span>
+                    </button>
+                    <button onclick="switchPage('tahfidz')" id="nav-tahfidz" class="nav-item-3d w-full flex items-center gap-3.5 px-4 py-3 text-sm font-semibold text-creme-200">
+                        <i class="fa-solid fa-star-and-crescent w-5 text-gold-400"></i>
+                        <span>Setoran Tahfidz & Nilai</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Tombol Bawah Sidebar -->
+            <div class="space-y-2.5 pt-6 border-t border-gold-500/20">
+                <button onclick="openModal('modal-deploy-guide')" class="w-full btn-outline-gold py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-server text-gold-400"></i> Firebase & Deploy Guide
+                </button>
+                <button onclick="handleLogout()" class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold bg-red-950/60 hover:bg-red-900/80 text-red-200 border border-red-500/30 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar Sistem
+                </button>
+            </div>
+        </aside>
+
+        <!-- Konten Utama -->
+        <main class="flex-1 p-4 sm:p-8 overflow-y-auto max-w-7xl mx-auto w-full">
+            
+            <!-- Top Bar Judul Halaman & Tombol Aksi Cepat -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h1 id="page-title" class="font-serif text-2xl sm:text-3xl font-bold text-gold-gradient">Dashboard Akademik</h1>
+                    <p id="page-subtitle" class="text-xs sm:text-sm text-creme-400 mt-1">Ringkasan data pendidikan Mualimin (Putra) & Mualimat (Putri) secara real-time.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="seedDemoData()" class="btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2" title="Isi contoh data awal ke database">
+                        <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i> Isi Data Contoh
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 TAB 1: DASHBOARD UTAMA
+                 =============================================================== -->
+            <div id="page-dashboard" class="space-y-8">
+                <!-- Grid 4 Kartu Statistik 3D -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                    <div class="card-3d p-6 relative overflow-hidden group">
+                        <div class="absolute -right-4 -bottom-4 text-6xl text-gold-500/10 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gold-400">Total Santri Aktif</p>
+                        <h3 id="stat-total-santri" class="text-3xl font-extrabold text-creme-200 mt-2">0</h3>
+                        <p class="text-xs text-creme-400 mt-2 flex items-center gap-1.5">
+                            <span id="stat-mualimin-count" class="text-gold-300 font-semibold">0 Mualimin</span> • 
+                            <span id="stat-mualimat-count" class="text-gold-300 font-semibold">0 Mualimat</span>
+                        </p>
+                    </div>
+
+                    <div class="card-3d p-6 relative overflow-hidden group">
+                        <div class="absolute -right-4 -bottom-4 text-6xl text-gold-500/10 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gold-400">Asatidz Pengajar</p>
+                        <h3 id="stat-total-asatidz" class="text-3xl font-extrabold text-creme-200 mt-2">0</h3>
+                        <p class="text-xs text-creme-400 mt-2">Mualimin & Mualimat Terdaftar</p>
+                    </div>
+
+                    <div class="card-3d p-6 relative overflow-hidden group">
+                        <div class="absolute -right-4 -bottom-4 text-6xl text-gold-500/10 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gold-400">Halaqah & Kitab</p>
+                        <h3 id="stat-total-jadwal" class="text-3xl font-extrabold text-creme-200 mt-2">0</h3>
+                        <p class="text-xs text-creme-400 mt-2">Jadwal Dirosah Aktif</p>
+                    </div>
+
+                    <div class="card-3d p-6 relative overflow-hidden group">
+                        <div class="absolute -right-4 -bottom-4 text-6xl text-gold-500/10 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-quran"></i>
+                        </div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gold-400">Setoran Tahfidz</p>
+                        <h3 id="stat-total-tahfidz" class="text-3xl font-extrabold text-creme-200 mt-2">0</h3>
+                        <p class="text-xs text-creme-400 mt-2">Catatan Hafalan Terbaru</p>
+                    </div>
+                </div>
+
+                <!-- Grid Papan Pengumuman & Ringkasan Setoran -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Papan Pengumuman Akademik -->
+                    <div class="lg:col-span-7 card-3d p-6">
+                        <div class="flex items-center justify-between mb-5 pb-3 border-b border-gold-500/20">
+                            <h2 class="font-serif text-lg font-bold text-gold-300 flex items-center gap-2">
+                                <i class="fa-solid fa-bullhorn text-gold-500"></i> Maklumat & Pengumuman
+                            </h2>
+                            <button onclick="openModal('modal-pengumuman')" class="btn-gold-3d px-3.5 py-1.5 rounded-lg text-xs">
+                                + Buat Maklumat
+                            </button>
+                        </div>
+                        <div id="list-pengumuman" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                            <p class="text-sm text-creme-400 text-center py-8">Belum ada maklumat akademik.</p>
+                        </div>
+                    </div>
+
+                    <!-- Setoran Tahfidz Terbaru -->
+                    <div class="lg:col-span-5 card-3d p-6">
+                        <div class="flex items-center justify-between mb-5 pb-3 border-b border-gold-500/20">
+                            <h2 class="font-serif text-lg font-bold text-gold-300 flex items-center gap-2">
+                                <i class="fa-solid fa-award text-gold-500"></i> Setoran Terakhir
+                            </h2>
+                            <button onclick="switchPage('tahfidz')" class="text-xs text-gold-400 hover:underline">Lihat Semua</button>
+                        </div>
+                        <div id="dashboard-recent-tahfidz" class="space-y-3">
+                            <p class="text-sm text-creme-400 text-center py-8">Belum ada catatan setoran.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 TAB 2: MANAJEMEN DATA SANTRI (MUALIMIN / MUALIMAT)
+                 =============================================================== -->
+            <div id="page-santri" class="hidden space-y-6">
+                <div class="card-3d p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <input type="text" id="search-santri" onkeyup="renderSantriTable()" placeholder="Cari nama atau NIS santri..." class="input-gold px-4 py-2 text-sm w-full sm:w-64">
+                            <select id="filter-unit-santri" onchange="renderSantriTable()" class="input-gold px-3.5 py-2 text-sm">
+                                <option value="ALL">Semua Unit</option>
+                                <option value="Mualimin (Putra)">Mualimin (Putra)</option>
+                                <option value="Mualimat (Putri)">Mualimat (Putri)</option>
+                            </select>
+                        </div>
+                        <button onclick="openModal('modal-santri')" class="btn-gold-3d px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Tambah Santri Baru
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-gold-500/30 text-gold-300 text-xs uppercase tracking-wider">
+                                    <th class="py-3.5 px-4">NIS</th>
+                                    <th class="py-3.5 px-4">Nama Lengkap</th>
+                                    <th class="py-3.5 px-4">Unit Pendidikan</th>
+                                    <th class="py-3.5 px-4">Marhalah / Kelas</th>
+                                    <th class="py-3.5 px-4">Asrama / Kamar</th>
+                                    <th class="py-3.5 px-4 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-santri-body" class="divide-y divide-gold-500/15 text-sm">
+                                <tr><td colspan="6" class="py-8 text-center text-creme-400">Memuat data santri...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 TAB 3: DATA ASATIDZ (MUALIMIN & MUALIMAT)
+                 =============================================================== -->
+            <div id="page-asatidz" class="hidden space-y-6">
+                <div class="flex justify-end">
+                    <button onclick="openModal('modal-asatidz')" class="btn-gold-3d px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Tambah Mualim / Mualimat
+                    </button>
+                </div>
+
+                <div id="grid-asatidz" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Kartu Asatidz dirender lewat JS -->
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 TAB 4: JADWAL PELAJARAN & KITAB KUNING
+                 =============================================================== -->
+            <div id="page-jadwal" class="hidden space-y-6">
+                <div class="flex justify-end">
+                    <button onclick="openModal('modal-jadwal')" class="btn-gold-3d px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-plus"></i> Tambah Jadwal Kajian / Kitab
+                    </button>
+                </div>
+
+                <div id="grid-jadwal" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Kartu Jadwal dirender lewat JS -->
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 TAB 5: SETORAN TAHFIDZ & PENILAIAN
+                 =============================================================== -->
+            <div id="page-tahfidz" class="hidden space-y-6">
+                <div class="card-3d p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gold-300">Buku Mutaba'ah Tahfidz & Nilai</h3>
+                            <p class="text-xs text-creme-400">Pencatatan hafalan Al-Qur'an dan evaluasi penguasaan kitab santri.</p>
+                        </div>
+                        <button onclick="openModal('modal-tahfidz')" class="btn-gold-3d px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Input Setoran Baru
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-gold-500/30 text-gold-300 text-xs uppercase tracking-wider">
+                                    <th class="py-3.5 px-4">Nama Santri</th>
+                                    <th class="py-3.5 px-4">Unit</th>
+                                    <th class="py-3.5 px-4">Surah / Juz / Kitab</th>
+                                    <th class="py-3.5 px-4">Predikat</th>
+                                    <th class="py-3.5 px-4">Penguji</th>
+                                    <th class="py-3.5 px-4 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-tahfidz-body" class="divide-y divide-gold-500/15 text-sm">
+                                <tr><td colspan="6" class="py-8 text-center text-creme-400">Memuat data setoran...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         MODAL-MODAL FORMULIR INPUT DATA (3D GLASSMORPHISM)
+         ===================================================================== -->
+    
+    <!-- Modal Tambah Santri -->
+    <div id="modal-santri" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-3d w-full max-w-md p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gold-500/25">
+                <h3 class="font-serif text-lg font-bold text-gold-300">Tambah Data Santri</h3>
+                <button onclick="closeModal('modal-santri')" class="text-creme-400 hover:text-gold-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveSantri(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Nomor Induk Santri (NIS)</label>
+                    <input type="text" id="santri-nis" required placeholder="Contoh: MM-2026-001" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Nama Lengkap Santri</label>
+                    <input type="text" id="santri-nama" required placeholder="Contoh: Muhammad Zayd Al-Fatih" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gold-300 mb-1">Unit Pendidikan</label>
+                        <select id="santri-unit" class="input-gold w-full px-3 py-2 text-sm">
+                            <option value="Mualimin (Putra)">Mualimin (Putra)</option>
+                            <option value="Mualimat (Putri)">Mualimat (Putri)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gold-300 mb-1">Marhalah / Kelas</label>
+                        <input type="text" id="santri-kelas" required placeholder="Wustha / Ulya 1" class="input-gold w-full px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Asrama / Kobong</label>
+                    <input type="text" id="santri-asrama" required placeholder="Asrama Al-Ghazali 02" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('modal-santri')" class="btn-outline-gold px-4 py-2 rounded-xl text-xs">Batal</button>
+                    <button type="submit" class="btn-gold-3d px-5 py-2 rounded-xl text-xs">Simpan Santri</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Asatidz (Mualimin/Mualimat) -->
+    <div id="modal-asatidz" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-3d w-full max-w-md p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gold-500/25">
+                <h3 class="font-serif text-lg font-bold text-gold-300">Tambah Mualim / Mualimat</h3>
+                <button onclick="closeModal('modal-asatidz')" class="text-creme-400 hover:text-gold-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveAsatidz(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Nama Lengkap & Gelar</label>
+                    <input type="text" id="asatidz-nama" required placeholder="Ustadzah Fatimah Az-Zahra, M.Ag" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Kategori Pengajar</label>
+                    <select id="asatidz-kategori" class="input-gold w-full px-3.5 py-2 text-sm">
+                        <option value="Mualim (Pengajar Putra)">Mualim (Pengajar Putra)</option>
+                        <option value="Mualimat (Pengajar Putri)">Mualimat (Pengajar Putri)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Bidang Keahlian / Fan Ilmu</label>
+                    <input type="text" id="asatidz-bidang" required placeholder="Nahwu Shorof, Fiqih & Tahfidz" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Kontak / No. WhatsApp</label>
+                    <input type="text" id="asatidz-kontak" required placeholder="0812-3456-7890" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('modal-asatidz')" class="btn-outline-gold px-4 py-2 rounded-xl text-xs">Batal</button>
+                    <button type="submit" class="btn-gold-3d px-5 py-2 rounded-xl text-xs">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Jadwal & Kitab -->
+    <div id="modal-jadwal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-3d w-full max-w-md p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gold-500/25">
+                <h3 class="font-serif text-lg font-bold text-gold-300">Tambah Jadwal & Kitab</h3>
+                <button onclick="closeModal('modal-jadwal')" class="text-creme-400 hover:text-gold-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveJadwal(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Nama Kitab / Mata Pelajaran</label>
+                    <input type="text" id="jadwal-kitab" required placeholder="Alfiyah Ibnu Malik / Fathul Qarib" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gold-300 mb-1">Hari</label>
+                        <select id="jadwal-hari" class="input-gold w-full px-3 py-2 text-sm">
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Sabtu">Sabtu</option>
+                            <option value="Ahad">Ahad</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gold-300 mb-1">Waktu</label>
+                        <input type="text" id="jadwal-waktu" required placeholder="07:30 - 09:00 WIB" class="input-gold w-full px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Mualim / Mualimat Pengampu</label>
+                    <input type="text" id="jadwal-pengampu" required placeholder="Ust. Abdurrahman" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Unit & Kelas</label>
+                    <input type="text" id="jadwal-kelas" required placeholder="Mualimin - Ulya 2" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('modal-jadwal')" class="btn-outline-gold px-4 py-2 rounded-xl text-xs">Batal</button>
+                    <button type="submit" class="btn-gold-3d px-5 py-2 rounded-xl text-xs">Simpan Jadwal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Input Setoran Tahfidz -->
+    <div id="modal-tahfidz" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-3d w-full max-w-md p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gold-500/25">
+                <h3 class="font-serif text-lg font-bold text-gold-300">Catat Setoran Hafalan</h3>
+                <button onclick="closeModal('modal-tahfidz')" class="text-creme-400 hover:text-gold-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveTahfidz(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Nama Santri</label>
+                    <input type="text" id="tahfidz-santri" required placeholder="Nama Santri Penyetor" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gold-300 mb-1">Unit</label>
+                        <select id="tahfidz-unit" class="input-gold w-full px-3 py-2 text-sm">
+                            <option value="Mualimin">Mualimin</option>
+                            <option value="Mualimat">Mualimat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gold-300 mb-1">Predikat Nilai</label>
+                        <select id="tahfidz-nilai" class="input-gold w-full px-3 py-2 text-sm">
+                            <option value="Mumtaz (Sangat Lancar)">Mumtaz (Sangat Lancar)</option>
+                            <option value="Jayyid Jiddan (Lancar)">Jayyid Jiddan (Lancar)</option>
+                            <option value="Jayyid (Cukup)">Jayyid (Cukup)</option>
+                            <option value="Muraja'ah Ulang">Muraja'ah Ulang</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Capaian Surah / Juz / Nadzom</label>
+                    <input type="text" id="tahfidz-capaian" required placeholder="Juz 30 — Surah An-Naba 1-40" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Nama Penguji (Mualim/Mualimat)</label>
+                    <input type="text" id="tahfidz-penguji" required placeholder="Ust. Sulaiman Al-Hafidz" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('modal-tahfidz')" class="btn-outline-gold px-4 py-2 rounded-xl text-xs">Batal</button>
+                    <button type="submit" class="btn-gold-3d px-5 py-2 rounded-xl text-xs">Simpan Setoran</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pengumuman -->
+    <div id="modal-pengumuman" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-3d w-full max-w-md p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gold-500/25">
+                <h3 class="font-serif text-lg font-bold text-gold-300">Terbitkan Maklumat Akademik</h3>
+                <button onclick="closeModal('modal-pengumuman')" class="text-creme-400 hover:text-gold-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="savePengumuman(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Judul Maklumat</label>
+                    <input type="text" id="info-judul" required placeholder="Jadwal Imtihan Niha'i Semester Genap" class="input-gold w-full px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gold-300 mb-1">Isi Pengumuman</label>
+                    <textarea id="info-isi" rows="4" required placeholder="Tuliskan detail pengumuman untuk seluruh santri Mualimin & Mualimat..." class="input-gold w-full px-3.5 py-2 text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('modal-pengumuman')" class="btn-outline-gold px-4 py-2 rounded-xl text-xs">Batal</button>
+                    <button type="submit" class="btn-gold-3d px-5 py-2 rounded-xl text-xs">Terbitkan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL PANDUAN KONFIGURASI FIREBASE, SECURITY RULES & DEPLOY VERCEL
+         ===================================================================== -->
+    <div id="modal-deploy-guide" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="card-3d w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between p-6 border-b border-gold-500/30 bg-creme-950">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-rocket text-gold-400 text-xl"></i>
+                    <h3 class="font-serif text-lg font-bold text-gold-gradient">Panduan Firebase Rules, GitHub & Vercel</h3>
+                </div>
+                <button onclick="closeModal('modal-deploy-guide')" class="text-creme-400 hover:text-gold-400"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-creme-200 leading-relaxed">
+                <!-- Langkah 1: Konfigurasi Firebase -->
+                <div>
+                    <h4 class="font-bold text-gold-300 text-base mb-2">1. Konfigurasi Firebase Project</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-creme-400 text-xs sm:text-sm">
+                        <li>Buka <span class="text-gold-300 font-semibold">console.firebase.google.com</span> dan klik <strong>Create a project</strong> (misal: <code>mualimin-mualimat-app</code>).</li>
+                        <li>Masuk ke menu <strong>Build &rarr; Authentication &rarr; Sign-in method</strong>, lalu aktifkan <strong>Email/Password</strong> dan <strong>Anonymous</strong>.</li>
+                        <li>Masuk ke menu <strong>Build &rarr; Firestore Database &rarr; Create database</strong> (pilih lokasi server terdekat seperti <code>asia-southeast2</code> Jakarta).</li>
+                        <li>Buka <strong>Project Settings &rarr; Your apps &rarr; Web (&lt;/&gt;)</strong>, salin objek <code>firebaseConfig</code> Anda dan tempelkan pada variabel <code>DEFAULT_FIREBASE_CONFIG</code> di bagian bawah kode HTML ini jika di-hosting mandiri.</li>
+                    </ol>
+                </div>
+
+                <!-- Langkah 2: Firestore Security Rules -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-bold text-gold-300 text-base">2. Firestore Security Rules (Salin & Tempel)</h4>
+                        <button onclick="copyRulesCode()" class="btn-outline-gold px-3 py-1 rounded-lg text-xs">
+                            <i class="fa-regular fa-copy mr-1"></i> Salin Rules
+                        </button>
+                    </div>
+                    <pre id="firestore-rules-code" class="bg-creme-950 border border-gold-500/30 rounded-xl p-4 text-xs font-mono text-emerald-300 overflow-x-auto">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Aturan Keamanan Terisolasi untuk Aplikasi Mualimin & Mualimat
+    match /artifacts/{appId}/public/data/{collectionName}/{docId} {
+      // Hanya pengguna yang sudah login (Email/Password atau Anonim) yang dapat membaca & menulis
+      allow read, write: if request.auth != null;
+    }
+    match /artifacts/{appId}/users/{userId}/{collectionName}/{docId} {
+      // Data profil pribadi hanya bisa diakses oleh pemilik UID tersebut
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}</pre>
+                </div>
+
+                <!-- Langkah 3: Publish ke GitHub & Vercel -->
+                <div>
+                    <h4 class="font-bold text-gold-300 text-base mb-2">3. Langkah Publish ke GitHub & Vercel</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-creme-400 text-xs sm:text-sm">
+                        <li>Simpan kode aplikasi ini sebagai satu file bernama <code class="text-gold-300">index.html</code>.</li>
+                        <li>Buat repository baru di <strong>GitHub</strong> (misal: <code>portal-mualimin-mualimat</code>) dan unggah file <code>index.html</code> tersebut.</li>
+                        <li>Buka <strong>vercel.com</strong>, login menggunakan akun GitHub Anda, lalu klik <strong>Add New &rarr; Project</strong>.</li>
+                        <li>Pilih repository <code>portal-mualimin-mualimat</code> lalu klik <strong>Deploy</strong> (tidak perlu pengaturan build tambahan karena ini single-file HTML).</li>
+                        <li><strong>Penting:</strong> Salin domain Vercel Anda (misal: <code>portal-mualimin.vercel.app</code>), lalu tambahkan ke <strong>Firebase Console &rarr; Authentication &rarr; Settings &rarr; Authorized domains</strong> agar Login berfungsi!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SCRIPT INTEGRASI FIREBASE & LOGIKA APLIKASI
+         ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            createUserWithEmailAndPassword, 
+            updateProfile,
+            signInAnonymously,
+            signInWithCustomToken,
+            onAuthStateChanged,
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            doc, 
+            setDoc, 
+            addDoc, 
+            deleteDoc, 
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. Konfigurasi Firebase (Otomatis membaca environment atau gunakan config mandiri saat deploy Vercel)
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "GANTI_DENGAN_API_KEY_FIREBASE_ANDA",
+            authDomain: "project-anda.firebaseapp.com",
+            projectId: "project-anda",
+            storageBucket: "project-anda.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:abcdef123456"
+        };
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' 
+            ? JSON.parse(__firebase_config) 
+            : DEFAULT_FIREBASE_CONFIG;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mualimin-mualimat-prod';
+
+        // Inisialisasi Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // State Global Aplikasi
+        let currentUser = null;
+        let dataSantri = [];
+        let dataAsatidz = [];
+        let dataJadwal = [];
+        let dataTahfidz = [];
+        let dataPengumuman = [];
+        let unsubscribers = [];
+
+        // Helper Path Firestore Sesuai Aturan Keamanan (/artifacts/{appId}/public/data/{collection})
+        const getPublicCol = (colName) => collection(db, 'artifacts', appId, 'public', 'data', colName);
+        const getPublicDoc = (colName, docId) => doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+
+        // Sistem Notifikasi Toast 3D
+        window.showToast = (message, type = 'success') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const isError = type === 'error';
+            
+            toast.className = `pointer-events-auto p-4 rounded-xl border shadow-2xl flex items-center gap-3 transform transition-all duration-300 translate-y-0 ${
+                isError 
+                ? 'bg-red-950/95 border-red-500/50 text-red-100' 
+                : 'bg-creme-900/95 border-gold-500/60 text-gold-200'
+            }`;
+            
+            toast.innerHTML = `
+                <i class="fa-solid ${isError ? 'fa-circle-exclamation text-red-400' : 'fa-circle-check text-gold-400'} text-lg"></i>
+                <p class="text-xs sm:text-sm font-medium">${message}</p>
+            `;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        };
+
+        // Pantau Status Autentikasi Pengguna
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('auth-view').classList.add('hidden');
+                document.getElementById('app-view').classList.remove('hidden');
+                
+                // Tampilkan Info Pengguna di Sidebar
+                document.getElementById('user-display-name').textContent = user.displayName || (user.isAnonymous ? 'Tamu Kehormatan' : user.email);
+                document.getElementById('user-display-role').textContent = user.isAnonymous ? 'Mode Pratinjau' : 'Civitas Akademika';
+                document.getElementById('user-display-uid').textContent = user.uid;
+
+                // Mulai Dengarkan Data Real-Time dari Firestore
+                initRealtimeListeners();
+            } else {
+                currentUser = null;
+                clearListeners();
+                document.getElementById('app-view').classList.add('hidden');
+                document.getElementById('auth-view').classList.remove('hidden');
+            }
+        });
+
+        // Cek jika ada Custom Token dari environment saat halaman dimuat
+        (async () => {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                try {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } catch (err) {
+                    console.warn("Token awal tidak digunakan, menunggu login manual.");
+                }
+            }
+        })();
+
+        // =====================================================================
+        // FUNGSI AUTENTIKASI (LOGIN, REGISTER, LOGOUT)
+        // =====================================================================
+        window.switchAuthTab = (tab) => {
+            const loginForm = document.getElementById('form-login');
+            const regForm = document.getElementById('form-register');
+            const tabLogin = document.getElementById('tab-login');
+            const tabReg = document.getElementById('tab-register');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabLogin.className = "flex-1 py-2.5 text-sm font-bold rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 text-creme-950 shadow transition";
+                tabReg.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg text-creme-400 hover:text-gold-300 transition";
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                tabReg.className = "flex-1 py-2.5 text-sm font-bold rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 text-creme-950 shadow transition";
+                tabLogin.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg text-creme-400 hover:text-gold-300 transition";
+            }
+        };
+
+        window.handleLogin = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const btn = document.getElementById('btn-submit-login');
+
+            try {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...';
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast("Ahlan wa Sahlan! Berhasil masuk ke sistem.");
+            } catch (error) {
+                showToast("Gagal masuk: " + error.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk ke Portal Akademik';
+            }
+        };
+
+        window.handleRegister = async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const role = document.getElementById('reg-role').value;
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const btn = document.getElementById('btn-submit-register');
+
+            try {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mendaftarkan...';
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(cred.user, { displayName: `${name} (${role})` });
+                
+                // Simpan profil ke koleksi pengguna pribadi
+                await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'info'), {
+                    nama: name,
+                    role: role,
+                    email: email,
+                    createdAt: new Date().toISOString()
+                });
+
+                showToast("Pendaftaran berhasil! Selamat datang di Portal Mualimin & Mualimat.");
+            } catch (error) {
+                showToast("Gagal mendaftar: " + error.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Daftarkan Akun Baru';
+            }
+        };
+
+        window.handleAnonymousLogin = async () => {
+            try {
+                await signInAnonymously(auth);
+                showToast("Masuk menggunakan Mode Pratinjau Terautentikasi.");
+            } catch (error) {
+                showToast("Gagal masuk mode tamu: " + error.message, "error");
+            }
+        };
+
+        window.handleLogout = async () => {
+            try {
+                await signOut(auth);
+                showToast("Anda telah keluar dari sistem.");
+            } catch (error) {
+                showToast("Gagal keluar: " + error.message, "error");
+            }
+        };
+
+        // =====================================================================
+        // REAL-TIME FIRESTORE LISTENERS (TANPA QUERY KOMPLEKS)
+        // =====================================================================
+        function clearListeners() {
+            unsubscribers.forEach(unsub => unsub());
+            unsubscribers = [];
+        }
+
+        function initRealtimeListeners() {
+            if (!currentUser) return;
+            clearListeners();
+
+            // 1. Listener Santri
+            unsubscribers.push(onSnapshot(getPublicCol('santri'), (snap) => {
+                dataSantri = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderSantriTable();
+                updateDashboardStats();
+            }, (err) => console.error("Error Santri:", err)));
+
+            // 2. Listener Asatidz (Mualimin & Mualimat)
+            unsubscribers.push(onSnapshot(getPublicCol('asatidz'), (snap) => {
+                dataAsatidz = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderAsatidzGrid();
+                updateDashboardStats();
+            }, (err) => console.error("Error Asatidz:", err)));
+
+            // 3. Listener Jadwal & Kitab
+            unsubscribers.push(onSnapshot(getPublicCol('jadwal'), (snap) => {
+                dataJadwal = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderJadwalGrid();
+                updateDashboardStats();
+            }, (err) => console.error("Error Jadwal:", err)));
+
+            // 4. Listener Tahfidz & Nilai
+            unsubscribers.push(onSnapshot(getPublicCol('tahfidz'), (snap) => {
+                dataTahfidz = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderTahfidzTable();
+                updateDashboardStats();
+            }, (err) => console.error("Error Tahfidz:", err)));
+
+            // 5. Listener Pengumuman
+            unsubscribers.push(onSnapshot(getPublicCol('pengumuman'), (snap) => {
+                dataPengumuman = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderPengumuman();
+            }, (err) => console.error("Error Pengumuman:", err)));
+        }
+
+        // =====================================================================
+        // FUNGSI RENDER TAMPILAN & STATISTIK
+        // =====================================================================
+        function updateDashboardStats() {
+            document.getElementById('stat-total-santri').textContent = dataSantri.length;
+            const mualimin = dataSantri.filter(s => s.unit && s.unit.includes('Mualimin')).length;
+            const mualimat = dataSantri.filter(s => s.unit && s.unit.includes('Mualimat')).length;
+            document.getElementById('stat-mualimin-count').textContent = `${mualimin} Mualimin`;
+            document.getElementById('stat-mualimat-count').textContent = `${mualimat} Mualimat`;
+
+            document.getElementById('stat-total-asatidz').textContent = dataAsatidz.length;
+            document.getElementById('stat-total-jadwal').textContent = dataJadwal.length;
+            document.getElementById('stat-total-tahfidz').textContent = dataTahfidz.length;
+
+            // Render 4 Setoran Terakhir di Dashboard
+            const recentBox = document.getElementById('dashboard-recent-tahfidz');
+            const sortedTahfidz = [...dataTahfidz].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, 4);
+            
+            if (sortedTahfidz.length === 0) {
+                recentBox.innerHTML = '<p class="text-sm text-creme-400 text-center py-8">Belum ada catatan setoran.</p>';
+            } else {
+                recentBox.innerHTML = sortedTahfidz.map(item => `
+                    <div class="p-3.5 rounded-xl bg-creme-950/80 border border-gold-500/20 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-bold text-creme-200">${escapeHtml(item.santri)}</p>
+                            <p class="text-xs text-gold-400">${escapeHtml(item.capaian)}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                            ${escapeHtml(item.nilai.split(' ')[0])}
+                        </span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        window.renderSantriTable = () => {
+            const tbody = document.getElementById('table-santri-body');
+            const search = (document.getElementById('search-santri').value || '').toLowerCase();
+            const unitFilter = document.getElementById('filter-unit-santri').value;
+
+            const filtered = dataSantri.filter(s => {
+                const matchSearch = (s.nama || '').toLowerCase().includes(search) || (s.nis || '').toLowerCase().includes(search);
+                const matchUnit = unitFilter === 'ALL' || s.unit === unitFilter;
+                return matchSearch && matchUnit;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-creme-400">Tidak ada data santri yang sesuai.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(s => `
+                <tr class="hover:bg-gold-500/5 transition">
+                    <td class="py-3.5 px-4 font-mono text-xs text-gold-300">${escapeHtml(s.nis)}</td>
+                    <td class="py-3.5 px-4 font-semibold text-creme-200">${escapeHtml(s.nama)}</td>
+                    <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium ${s.unit.includes('Mualimin') ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">
+                            ${escapeHtml(s.unit)}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-creme-300">${escapeHtml(s.kelas)}</td>
+                    <td class="py-3.5 px-4 text-creme-400 text-xs">${escapeHtml(s.asrama)}</td>
+                    <td class="py-3.5 px-4 text-right">
+                        <button onclick="deleteItem('santri', '${s.id}')" class="p-2 rounded-lg text-red-400 hover:bg-red-950/60 transition" title="Hapus Data">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        function renderAsatidzGrid() {
+            const grid = document.getElementById('grid-asatidz');
+            if (dataAsatidz.length === 0) {
+                grid.innerHTML = '<div class="col-span-full card-3d p-10 text-center text-creme-400">Belum ada data Mualim & Mualimat. Silakan tambahkan data baru.</div>';
+                return;
+            }
+
+            grid.innerHTML = dataAsatidz.map(a => `
+                <div class="card-3d p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-creme-950 flex items-center justify-center text-xl font-bold shadow">
+                                <i class="fa-solid ${a.kategori.includes('Mualimat') ? 'fa-user-graduate' : 'fa-user-tie'}"></i>
+                            </div>
+                            <button onclick="deleteItem('asatidz', '${a.id}')" class="text-creme-400 hover:text-red-400 p-1">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-serif text-base font-bold text-creme-200 mt-4">${escapeHtml(a.nama)}</h3>
+                        <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                            ${escapeHtml(a.kategori)}
+                        </span>
+                        <p class="text-xs text-creme-400 mt-3"><strong class="text-gold-400">Fan Ilmu:</strong> ${escapeHtml(a.bidang)}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs text-creme-300">
+                        <span><i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i>${escapeHtml(a.kontak)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderJadwalGrid() {
+            const grid = document.getElementById('grid-jadwal');
+            if (dataJadwal.length === 0) {
+                grid.innerHTML = '<div class="col-span-full card-3d p-10 text-center text-creme-400">Belum ada jadwal pelajaran & kitab yang terdaftar.</div>';
+                return;
+            }
+
+            grid.innerHTML = dataJadwal.map(j => `
+                <div class="card-3d p-6 flex items-start justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-gold-500 to-gold-600 text-creme-950">
+                                ${escapeHtml(j.hari)}
+                            </span>
+                            <span class="text-xs font-mono text-gold-300 bg-creme-950 px-2.5 py-1 rounded-lg border border-gold-500/25">
+                                <i class="fa-regular fa-clock mr-1"></i>${escapeHtml(j.waktu)}
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-creme-200 pt-1">${escapeHtml(j.kitab)}</h3>
+                        <p class="text-xs text-creme-300"><i class="fa-solid fa-user-tie text-gold-400 mr-1.5"></i>Pengampu: ${escapeHtml(j.pengampu)}</p>
+                        <p class="text-xs text-creme-400"><i class="fa-solid fa-users-rectangle text-gold-400 mr-1.5"></i>Kelas: ${escapeHtml(j.kelas)}</p>
+                    </div>
+                    <button onclick="deleteItem('jadwal', '${j.id}')" class="p-2 rounded-lg text-creme-400 hover:text-red-400 hover:bg-red-950/40">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderTahfidzTable() {
+            const tbody = document.getElementById('table-tahfidz-body');
+            if (dataTahfidz.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-creme-400">Belum ada catatan setoran tahfidz.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = dataTahfidz.map(t => `
+                <tr class="hover:bg-gold-500/5 transition">
+                    <td class="py-3.5 px-4 font-semibold text-creme-200">${escapeHtml(t.santri)}</td>
+                    <td class="py-3.5 px-4 text-xs text-gold-300">${escapeHtml(t.unit)}</td>
+                    <td class="py-3.5 px-4 text-creme-200">${escapeHtml(t.capaian)}</td>
+                    <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/35">
+                            ${escapeHtml(t.nilai)}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs text-creme-400">${escapeHtml(t.penguji)}</td>
+                    <td class="py-3.5 px-4 text-right">
+                        <button onclick="deleteItem('tahfidz', '${t.id}')" class="p-2 rounded-lg text-red-400 hover:bg-red-950/60">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPengumuman() {
+            const box = document.getElementById('list-pengumuman');
+            const sorted = [...dataPengumuman].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+            if (sorted.length === 0) {
+                box.innerHTML = '<p class="text-sm text-creme-400 text-center py-8">Belum ada maklumat akademik.</p>';
+                return;
+            }
+
+            box.innerHTML = sorted.map(p => `
+                <div class="p-4 rounded-xl bg-creme-950/90 border border-gold-500/25 relative group">
+                    <div class="flex items-start justify-between gap-2">
+                        <h4 class="font-bold text-sm text-gold-300">${escapeHtml(p.judul)}</h4>
+                        <button onclick="deleteItem('pengumuman', '${p.id}')" class="text-creme-400 hover:text-red-400 text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-creme-300 mt-1.5 leading-relaxed">${escapeHtml(p.isi)}</p>
+                    <p class="text-[10px] text-creme-400 mt-2">Oleh: ${escapeHtml(p.author || 'Admin')} • ${new Date(p.createdAt).toLocaleDateString('id-ID')}</p>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // OPERASI SIMPAN & HAPUS KE FIRESTORE
+        // =====================================================================
+        window.saveSantri = async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            try {
+                await addDoc(getPublicCol('santri'), {
+                    nis: document.getElementById('santri-nis').value.trim(),
+                    nama: document.getElementById('santri-nama').value.trim(),
+                    unit: document.getElementById('santri-unit').value,
+                    kelas: document.getElementById('santri-kelas').value.trim(),
+                    asrama: document.getElementById('santri-asrama').value.trim(),
+                    createdAt: new Date().toISOString()
+                });
+                e.target.reset();
+                closeModal('modal-santri');
+                showToast("Data santri berhasil disimpan ke database.");
+            } catch (err) {
+                showToast("Gagal menyimpan: " + err.message, "error");
+            }
+        };
+
+        window.saveAsatidz = async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            try {
+                await addDoc(getPublicCol('asatidz'), {
+                    nama: document.getElementById('asatidz-nama').value.trim(),
+                    kategori: document.getElementById('asatidz-kategori').value,
+                    bidang: document.getElementById('asatidz-bidang').value.trim(),
+                    kontak: document.getElementById('asatidz-kontak').value.trim(),
+                    createdAt: new Date().toISOString()
+                });
+                e.target.reset();
+                closeModal('modal-asatidz');
+                showToast("Data Mualim/Mualimat berhasil ditambahkan.");
+            } catch (err) {
+                showToast("Gagal menyimpan: " + err.message, "error");
+            }
+        };
+
+        window.saveJadwal = async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            try {
+                await addDoc(getPublicCol('jadwal'), {
+                    kitab: document.getElementById('jadwal-kitab').value.trim(),
+                    hari: document.getElementById('jadwal-hari').value,
+                    waktu: document.getElementById('jadwal-waktu').value.trim(),
+                    pengampu: document.getElementById('jadwal-pengampu').value.trim(),
+                    kelas: document.getElementById('jadwal-kelas').value.trim(),
+                    createdAt: new Date().toISOString()
+                });
+                e.target.reset();
+                closeModal('modal-jadwal');
+                showToast("Jadwal kajian & kitab berhasil disimpan.");
+            } catch (err) {
+                showToast("Gagal menyimpan: " + err.message, "error");
+            }
+        };
+
+        window.saveTahfidz = async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            try {
+                await addDoc(getPublicCol('tahfidz'), {
+                    santri: document.getElementById('tahfidz-santri').value.trim(),
+                    unit: document.getElementById('tahfidz-unit').value,
+                    nilai: document.getElementById('tahfidz-nilai').value,
+                    capaian: document.getElementById('tahfidz-capaian').value.trim(),
+                    penguji: document.getElementById('tahfidz-penguji').value.trim(),
+                    createdAt: new Date().toISOString()
+                });
+                e.target.reset();
+                closeModal('modal-tahfidz');
+                showToast("Catatan setoran tahfidz berhasil disimpan.");
+            } catch (err) {
+                showToast("Gagal menyimpan: " + err.message, "error");
+            }
+        };
+
+        window.savePengumuman = async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            try {
+                await addDoc(getPublicCol('pengumuman'), {
+                    judul: document.getElementById('info-judul').value.trim(),
+                    isi: document.getElementById('info-isi').value.trim(),
+                    author: currentUser.displayName || 'Admin Akademik',
+                    createdAt: new Date().toISOString()
+                });
+                e.target.reset();
+                closeModal('modal-pengumuman');
+                showToast("Maklumat akademik berhasil diterbitkan.");
+            } catch (err) {
+                showToast("Gagal menerbitkan: " + err.message, "error");
+            }
+        };
+
+        window.deleteItem = async (colName, docId) => {
+            if (!currentUser) return;
+            try {
+                await deleteDoc(getPublicDoc(colName, docId));
+                showToast("Data berhasil dihapus.");
+            } catch (err) {
+                showToast("Gagal menghapus: " + err.message, "error");
+            }
+        };
+
+        // Fungsi Isi Data Contoh (Seed)
+        window.seedDemoData = async () => {
+            if (!currentUser) return;
+            try {
+                showToast("Sedang mengisi data contoh Mualimin & Mualimat...");
+                await addDoc(getPublicCol('santri'), {
+                    nis: "MM-2026-101", nama: "Ahmad Zaki Al-Mubarok", unit: "Mualimin (Putra)", kelas: "Ulya 2", asrama: "Asrama Imam Syafi'i", createdAt: new Date().toISOString()
+                });
+                await addDoc(getPublicCol('santri'), {
+                    nis: "MT-2026-204", nama: "Aisyah Humaira Az-Zahra", unit: "Mualimat (Putri)", kelas: "Ulya 1", asrama: "Asrama Khadijah Al-Kubra", createdAt: new Date().toISOString()
+                });
+                await addDoc(getPublicCol('asatidz'), {
+                    nama: "KH. Dr. Abdul Karim, Lc., M.A.", kategori: "Mualim (Pengajar Putra)", bidang: "Tafsir Jalalain & Ushul Fiqih", kontak: "0812-8899-0011", createdAt: new Date().toISOString()
+                });
+                await addDoc(getPublicCol('asatidz'), {
+                    nama: "Ustadzah Hafsah Al-Hafidzah, S.Pd.I", kategori: "Mualimat (Pengajar Putri)", bidang: "Tahfidz Al-Qur'an & Qira'at", kontak: "0813-7766-5544", createdAt: new Date().toISOString()
+                });
+                await addDoc(getPublicCol('jadwal'), {
+                    kitab: "Alfiyah Ibnu Malik (Nahwu Lanjutan)", hari: "Senin", waktu: "07:30 - 09:00 WIB", pengampu: "KH. Dr. Abdul Karim", kelas: "Mualimin - Ulya 2", createdAt: new Date().toISOString()
+                });
+                await addDoc(getPublicCol('tahfidz'), {
+                    santri: "Aisyah Humaira Az-Zahra", unit: "Mualimat", nilai: "Mumtaz (Sangat Lancar)", capaian: "Juz 1-5 (Al-Baqarah - An-Nisa)", penguji: "Ustadzah Hafsah", createdAt: new Date().toISOString()
+                });
+                await addDoc(getPublicCol('pengumuman'), {
+                    judul: "Pembukaan Musabaqah Qira'atil Kutub (MQK)", isi: "Diberitahukan kepada seluruh santri Mualimin dan Mualimat bahwa pendaftaran seleksi MQK tingkat pesantren dibuka mulai pekan ini.", author: "Mudirul Ma'had", createdAt: new Date().toISOString()
+                });
+                showToast("Data contoh berhasil dimuat!");
+            } catch (err) {
+                showToast("Gagal mengisi data contoh: " + err.message, "error");
+            }
+        };
+
+        // =====================================================================
+        // NAVIGASI UI, MODAL & HELPER
+        // =====================================================================
+        window.switchPage = (pageName) => {
+            const pages = ['dashboard', 'santri', 'asatidz', 'jadwal', 'tahfidz'];
+            const titles = {
+                dashboard: ['Dashboard Akademik', 'Ringkasan data pendidikan Mualimin (Putra) & Mualimat (Putri) secara real-time.'],
+                santri: ['Manajemen Data Santri', 'Kelola database induk santri unit Mualimin dan Mualimat.'],
+                asatidz: ['Direktori Mualimin & Mualimat', 'Daftar asatidz dan pengampu fan ilmu kitab kuning serta tahfidz.'],
+                jadwal: ['Jadwal Dirosah & Kitab', 'Pengaturan jadwal pengajian kitab klasik dan kelas akademik.'],
+                tahfidz: ['Mutaba\'ah Tahfidz & Penilaian', 'Rekapitulasi setoran hafalan Al-Qur\'an dan evaluasi santri.']
+            };
+
+            pages.forEach(p => {
+                document.getElementById(`page-${p}`).classList.add('hidden');
+                document.getElementById(`nav-${p}`).classList.remove('active');
+            });
+
+            document.getElementById(`page-${pageName}`).classList.remove('hidden');
+            document.getElementById(`nav-${pageName}`).classList.add('active');
+            document.getElementById('page-title').textContent = titles[pageName][0];
+            document.getElementById('page-subtitle').textContent = titles[pageName][1];
+
+            // Tutup sidebar di mobile setelah memilih menu
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+            }
+        };
+
+        window.toggleMobileSidebar = () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        };
+
+        window.openModal = (id) => document.getElementById(id).classList.remove('hidden');
+        window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+
+        window.copyRulesCode = () => {
+            const text = document.getElementById('firestore-rules-code').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast("Firestore Security Rules berhasil disalin ke clipboard!");
+        };
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
